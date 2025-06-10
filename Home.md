@@ -191,10 +191,4 @@ GPIO15 because the PICO2-W does not have the led on a regular GPIO pin)
 
 
 
-FWIW I did ask chatgpt to write it, but it got 80% of it wrong :) this is the
-code it gave me that I had to mostly correct. It got most of the register
-addresses wrong, and missed many of the steps until I corrected it, it also
-got some of the assembly wrong, and totally missed the chunk of data needed
-for the bootloader to work. Anyway it kept me busy for a while, and was an
-interesting exercise :)
-
+FWIW I had asked chatgpt to write some of it, but it got 100% of its answers wrong, with subtle bugs in nearly all the code it offered, do NOT trust chatgpt with assembler code. For instance I asked it for the mul64 and div64 code, this was all wrong and I needed to rewrite the mul64 by hand from first principles (using long multiplication). I'm not 100% convinced the fixed point div is correct as I had to fix numerous errors in it, and I think I'll replace it with a more efficient version from Knuth and Hacker's Delight.
